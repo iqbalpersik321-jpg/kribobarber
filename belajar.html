@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>BarberX - Pilih Tukang Pangkas | Anoraga, Pak Aris, Angga, Lucky</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e2a32;
+            padding-bottom: 80px;
+        }
+
+        /* Header seperti app */
+        .app-header {
+            background: #1e3c2c;
+            background: linear-gradient(135deg, #0f2c1f, #1e4a2e);
+            color: white;
+            padding: 20px 18px 28px 18px;
+            border-radius: 0 0 28px 28px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .badge-live {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .welcome h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .welcome p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* container utama */
+        .container {
+            max-width: 650px;
+            margin: -20px auto 0;
+            padding: 0 16px;
+        }
+
+        /* kartu pilih tukang pangkas */
+        .section-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 20px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .barber-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .barber-card {
+            background: white;
+            border-radius: 24px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f5;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .barber-card.active {
+            border: 2px solid #1e4a2e;
+            background: #fefef7;
+            box-shadow: 0 8px 20px rgba(30,74,46,0.12);
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            background: #e9ecef;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e2f;
+            background: #d9e3db;
+        }
+
+        .barber-info {
+            flex: 1;
+        }
+
+        .barber-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rating {
+            background: #f5b04220;
+            color: #e67e22;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 30px;
+        }
+
+        .rating i {
+            margin-right: 3px;
+        }
+
+        .specialty {
+            font-size: 0.75rem;
+            color: #5c6f7d;
+            margin-top: 4px;
+        }
+
+        .price-badge {
+            font-weight: 700;
+            color: #1e4a2e;
+            background: #eaf5ea;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .radio-select {
+            width: 22px;
+            height: 22px;
+            border-radius: 22px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            display: inline-block;
+        }
+        .barber-card.active .radio-select {
+            border: 6px solid #1e4a2e;
+            background: #1e4a2e;
+        }
+
+        /* Panel Pemesanan Layanan */
+        .service-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 12px 0 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .service-title {
+            font-weight: 600;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .service-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .service-item {
+            background: #f8fafc;
+            border-radius: 40px;
+            padding: 8px 20px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .service-item.active-service {
+            background: #1e4a2e;
+            border-color: #1e4a2e;
+            color: white;
+        }
+
+        /* info jadwal & catatan */
+        .schedule-box {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .datetime-flex {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 18px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.85rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #1e4a2e;
+            box-shadow: 0 0 0 3px rgba(30,74,46,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .note-catatan {
+            margin-top: 12px;
+        }
+
+        /* ringkasan & tombol pesan */
+        .order-summary {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 18px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+
+        .total-price {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #1e4a2e;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-pesan {
+            background: #1e4a2e;
+            width: 100%;
+            border: none;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+
+        .btn-pesan:hover {
+            background: #0f3b23;
+            transform: scale(0.98);
+        }
+
+        /* modal sukses */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 320px;
+            width: 80%;
+            border-radius: 40px;
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .modal-content i {
+            font-size: 3rem;
+            color: #1e4a2e;
+            margin-bottom: 16px;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: #1e4a2e;
+            padding: 10px 0;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: #5f7f6b;
+        }
+
+        @media (max-width: 480px) {
+            .barber-card { padding: 12px; }
+            .avatar { width: 48px; height: 48px; font-size: 1.4rem; }
+            .service-item { padding: 6px 14px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <div class="header-top">
+        <div class="logo">
+            <i class="fas fa-cut"></i> 
+            <span>BarberX</span>
+        </div>
+        <div class="badge-live"><i class="fas fa-map-marker-alt"></i> Jabodetabek • Siap Antar</div>
+    </div>
+    <div class="welcome">
+        <h2>✂️ Cari tukang pangkas?</h2>
+        <p>Pilih langsung: Anoraga, Pak Aris, Angga, atau Lucky · Booking instan</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Pilih Tukang Pangkas (seperti pilih driver Gojek) -->
+    <div class="section-title">
+        <i class="fas fa-users"></i> Pilih Tukang Pangkas Favorit
+    </div>
+    <div class="barber-grid" id="barberListContainer">
+        <!-- Data via javascript dengan nama: Anoraga, Pak Aris, Angga, Lucky -->
+    </div>
+
+    <!-- Panel Layanan & Pemesanan -->
+    <div class="service-panel">
+        <div class="service-title"><i class="fas fa-scissors"></i> Pilih Layanan Potong</div>
+        <div class="service-options" id="serviceOptions">
+            <!-- dynamic service -->
+        </div>
+
+        <div class="schedule-box">
+            <div class="datetime-flex">
+                <div class="input-group">
+                    <label><i class="far fa-calendar-alt"></i> Tanggal</label>
+                    <input type="date" id="bookingDate" value="">
+                </div>
+                <div class="input-group">
+                    <label><i class="far fa-clock"></i> Jam</label>
+                    <input type="time" id="bookingTime" value="">
+                </div>
+            </div>
+            <div class="note-catatan">
+                <label><i class="fas fa-pen"></i> Catatan untuk tukang pangkas (opsional)</label>
+                <textarea rows="2" id="orderNote" placeholder="Contoh: minta fade rapi, model undercut, atau potong rambut anak"></textarea>
+            </div>
+        </div>
+
+        <!-- Ringkasan pesanan -->
+        <div class="order-summary" id="orderSummary">
+            <!-- diisi JS dinamis -->
+        </div>
+
+        <button class="btn-pesan" id="btnPesanSekarang">
+            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+        </button>
+    </div>
+    <footer>⚡ Pilih tukang pangkas seperti GOJEK • bayar di tempat • bebas pilih jadwal</footer>
+</div>
+
+<!-- Modal sukses pemesanan -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-check-circle"></i>
+        <h3>Pesanan Berhasil!</h3>
+        <p id="modalMessage"></p>
+        <div class="close-modal" id="closeModalBtn">Tutup</div>
+    </div>
+</div>
+
+<script>
+    // ---------- DATA TUKANG PANGKAS (SESUAI PERMINTAAN) ----------
+    // Nama: 1. Anoraga, 2. Pak Aris, 3. Angga, 4. Lucky
+    const barbers = [
+        { id: 1, name: "Anoraga", rating: 4.9, specialty: "Pangkas klasik, pompadour, rapi", price: 45000, avatarIcon: "👨‍🦱", experience: "6 tahun" },
+        { id: 2, name: "Pak Aris", rating: 4.95, specialty: "Fade master, cukur tradisional", price: 50000, avatarIcon: "🧔‍♂️", experience: "8 tahun" },
+        { id: 3, name: "Angga", rating: 4.85, specialty: "Modern scissor, undercut, layer", price: 48000, avatarIcon: "💈", experience: "5 tahun" },
+        { id: 4, name: "Lucky", rating: 4.8, specialty: "Rapih cepat, anak-anak & dewasa", price: 40000, avatarIcon: "✂️", experience: "4 tahun" }
+    ];
+
+    // Daftar layanan tambahan (mirip pilihan gojek: bisa tambah perawatan)
+    const servicesCatalog = [
+        { id: "haircut", name: "Potong Rambut Reguler", extraPrice: 0, default: true },
+        { id: "beard", name: "+ Rapikan Jenggot", extraPrice: 20000, default: false },
+        { id: "hairwash", name: "+ Cuci Rambut & Pijat", extraPrice: 18000, default: false },
+        { id: "combo", name: "Haircut + Beard + Cuci (Hemat)", extraPrice: 30000, default: false }
+    ];
+
+    // State aplikasi
+    let selectedBarberId = 1;   // default Anoraga
+    let selectedServiceId = "haircut";  // default potong rambut reguler
+    let extraPrice = 0;
+
+    // DOM elements
+    const barberContainer = document.getElementById("barberListContainer");
+    const servicesContainer = document.getElementById("serviceOptions");
+    const orderSummaryDiv = document.getElementById("orderSummary");
+    const btnPesan = document.getElementById("btnPesanSekarang");
+    const bookingDateInput = document.getElementById("bookingDate");
+    const bookingTimeInput = document.getElementById("bookingTime");
+    const orderNote = document.getElementById("orderNote");
+    const modal = document.getElementById("successModal");
+    const modalMessage = document.getElementById("modalMessage");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Helper: Set default date (Hari ini minimal, bisa pilih besok)
+    function setDefaultDateTime() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const defaultDate = `${yyyy}-${mm}-${dd}`;
+        if (!bookingDateInput.value) bookingDateInput.value = defaultDate;
+        // set default jam ke 13:00 (siang) jika belum
+        if (!bookingTimeInput.value) bookingTimeInput.value = "13:00";
+    }
+
+    // Render daftar tukang pangkas (Anoraga, Pak Aris, Angga, Lucky)
+    function renderBarbers() {
+        barberContainer.innerHTML = "";
+        barbers.forEach(barber => {
+            const isActive = selectedBarberId === barber.id;
+            const cardDiv = document.createElement("div");
+            cardDiv.className = `barber-card ${isActive ? 'active' : ''}`;
+            cardDiv.setAttribute("data-id", barber.id);
+            
+            // Avatar dengan icon unik
+            const avatarDiv = document.createElement("div");
+            avatarDiv.className = "avatar";
+            avatarDiv.textContent = barber.avatarIcon;
+            
+            const infoDiv = document.createElement("div");
+            infoDiv.className = "barber-info";
+            
+            const nameSpan = document.createElement("div");
+            nameSpan.className = "barber-name";
+            nameSpan.innerHTML = `${barber.name} <span class="rating"><i class="fas fa-star"></i> ${barber.rating}</span>`;
+            
+            const specialtySpan = document.createElement("div");
+            specialtySpan.className = "specialty";
+            specialtySpan.textContent = barber.specialty + " • " + barber.experience;
+            
+            const priceDiv = document.createElement("div");
+            priceDiv.className = "price-badge";
+            priceDiv.innerHTML = `Mulai Rp ${barber.price.toLocaleString('id-ID')}`;
+            
+            infoDiv.appendChild(nameSpan);
+            infoDiv.appendChild(specialtySpan);
+            infoDiv.appendChild(priceDiv);
+            
+            const radioSpan = document.createElement("div");
+            radioSpan.className = "radio-select";
+            
+            cardDiv.appendChild(avatarDiv);
+            cardDiv.appendChild(infoDiv);
+            cardDiv.appendChild(radioSpan);
+            
+            // event pilih tukang pangkas
+            cardDiv.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (selectedBarberId !== barber.id) {
+                    selectedBarberId = barber.id;
+                    renderBarbers();        // re-render supaya active berubah
+                    updateOrderSummary();    // update total harga & ringkasan
+                }
+            });
+            barberContainer.appendChild(cardDiv);
+        });
+    }
+
+    // Render pilihan layanan
+    function renderServices() {
+        servicesContainer.innerHTML = "";
+        servicesCatalog.forEach(service => {
+            const serviceEl = document.createElement("div");
+            serviceEl.className = `service-item ${selectedServiceId === service.id ? 'active-service' : ''}`;
+            serviceEl.textContent = `${service.name} ${service.extraPrice > 0 ? `+${service.extraPrice.toLocaleString('id-ID')}` : ''}`;
+            serviceEl.addEventListener("click", () => {
+                selectedServiceId = service.id;
+                renderServices();
+                updateOrderSummary();
+            });
+            servicesContainer.appendChild(serviceEl);
+        });
+    }
+
+    // Mendapat objek barber terpilih
+    function getSelectedBarber() {
+        return barbers.find(b => b.id === selectedBarberId) || barbers[0];
+    }
+
+    // Mendapat layanan terpilih
+    function getSelectedService() {
+        return servicesCatalog.find(s => s.id === selectedServiceId) || servicesCatalog[0];
+    }
+
+    // Hitung total harga (harga tukang + extra layanan)
+    function calculateTotal() {
+        const barber = getSelectedBarber();
+        const service = getSelectedService();
+        let basePrice = barber.price;
+        let extra = service.extraPrice;
+        return basePrice + extra;
+    }
+
+    // Update ringkasan pesanan (mirip struk sementara)
+    function updateOrderSummary() {
+        const barber = getSelectedBarber();
+        const service = getSelectedService();
+        const total = calculateTotal();
+        
+        let detailLayanan = `${service.name}${service.extraPrice > 0 ? ` (tambahan Rp ${service.extraPrice.toLocaleString('id-ID')})` : ''}`;
+        let summaryHtml = `
+            <div class="summary-row">
+                <span><i class="fas fa-user"></i> Tukang Pangkas</span>
+                <span><strong>${barber.name}</strong> ⭐${barber.rating}</span>
+            </div>
+            <div class="summary-row">
+                <span><i class="fas fa-cut"></i> Layanan</span>
+                <span>${detailLayanan}</span>
+            </div>
+            <div class="summary-row">
+                <span>Harga Dasar (${barber.name})</span>
+                <span>Rp ${barber.price.toLocaleString('id-ID')}</span>
+            </div>
+            ${service.extraPrice > 0 ? `<div class="summary-row"><span>Biaya Layanan Tambahan</span><span>+ Rp ${service.extraPrice.toLocaleString('id-ID')}</span></div>` : ''}
+            <div class="summary-row total-price">
+                <span>Total Yang Harus Dibayar</span>
+                <span>Rp ${total.toLocaleString('id-ID')}</span>
+            </div>
+        `;
+        orderSummaryDiv.innerHTML = summaryHtml;
+    }
+
+    // Fungsi pesan (simulasi pemesanan sukses)
+    function placeOrder() {
+        const barber = getSelectedBarber();
+        const service = getSelectedService();
+        const bookingDate = bookingDateInput.value.trim();
+        const bookingTime = bookingTimeInput.value.trim();
+        
+        // Validasi field wajib
+        if (!bookingDate) {
+            alert("❌ Silakan pilih tanggal pemesanan!");
+            return false;
+        }
+        if (!bookingTime) {
+            alert("❌ Silakan pilih jam potong rambut!");
+            return false;
+        }
+        
+        const catatan = orderNote.value.trim() || "Tidak ada catatan";
+        const totalHarga = calculateTotal();
+        
+        // Membuat pesan detail untuk ditampilkan di modal / simulasi
+        const orderDetails = `
+🪒 *BARBERX - PESANAN SIAP* 🪒
+--------------------------------
+✂️ Tukang Pangkas : ${barber.name} (⭐${barber.rating})
+💈 Layanan Pilih   : ${service.name}
+📅 Tanggal & Jam   : ${bookingDate} pukul ${bookingTime}
+💰 Total Bayar     : Rp ${totalHarga.toLocaleString('id-ID')}
+📝 Catatan         : ${catatan}
+--------------------------------
+Terima kasih! Tukang pangkas akan datang sesuai jadwal.
+        `;
+        
+        // Tampilkan modal sukses
+        modalMessage.innerHTML = `✨ Pesanan ke <strong>${barber.name}</strong> berhasil!<br><small>📆 ${bookingDate} ${bookingTime}</small><br>💰 Total Rp ${totalHarga.toLocaleString('id-ID')}<br><br>🪒 Tukang pangkas akan segera mengonfirmasi.`;
+        modal.classList.add("active");
+        
+        // Untuk keperluan debugging / simulasi (bisa juga untuk integrasi WhatsApp nanti)
+        console.log("==== PESANAN BARBERX ====");
+        console.log(orderDetails);
+        return true;
+    }
+
+    // Tombol pesan
+    btnPesan.addEventListener("click", (e) => {
+        e.preventDefault();
+        placeOrder();
+    });
+
+    // Modal close handlers
+    function closeModalHandler() {
+        modal.classList.remove("active");
+    }
+    closeModalBtn.addEventListener("click", closeModalHandler);
+    modal.addEventListener("click", (e) => {
+        if(e.target === modal) closeModalHandler();
+    });
+
+    // Inisialisasi semua komponen dan set data awal
+    function init() {
+        renderBarbers();      // menampilkan Anoraga, Pak Aris, Angga, Lucky
+        renderServices();     // pilihan layanan
+        setDefaultDateTime(); // tanggal & jam default (hari ini jam 13:00)
+        updateOrderSummary(); // ringkasan awal (Anoraga + potong rambut)
+    }
+    
+    init();
+</script>
+</body>
+</html>
